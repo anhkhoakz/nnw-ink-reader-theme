@@ -1,10 +1,10 @@
 <!-- NetNewsWire article template. Keep the articleBody wrapper as a div. -->
 <main class="article" data-nnw-theme="ink">
   <header class="article-header">
-    <a class="feed" href="[[feed_link]]">
-      <img class="feed-icon" src="[[avatar_src]]" alt="">
-      <span>[[feed_link_title]]</span>
-    </a>
+    <div class="feed">
+      <img id="nnwImageIcon" class="feed-icon" src="[[avatar_src]]" alt="">
+      <a href="[[feed_link]]"><span>[[feed_link_title]]</span></a>
+    </div>
     <h1><a href="[[preferred_link]]">[[title]]</a></h1>
     <div class="byline">[[byline]]</div>
     <div class="dateline [[dateline_style]]">[[datetime_medium]]</div>

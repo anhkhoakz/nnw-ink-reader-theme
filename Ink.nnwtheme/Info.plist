@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleShortVersionString</key>
-	<string>2.0.0</string>
+	<string>2.0.1</string>
 	<key>CreatorHomePage</key>
 	<string>https://github.com/anhkhoakz</string>
 	<key>CreatorName</key>
@@ -15,8 +15,8 @@
 	<key>ThemeIdentifier</key>
 	<string>com.anhkhoakz.ink</string>
 	<key>Version</key>
-	<integer>2</integer>
+	<integer>3</integer>
 	<key>grayscaleIcon</key>
-	<true/>
+	<false/>
 </dict>
 </plist>
