@@ -1,7 +1,7 @@
 <!-- nnw-theme-identity:start -->
-# NetNewsWire Theme Template
+# Ink
 
-A starting point for making and publishing your own NetNewsWire theme.
+A NetNewsWire theme by [Nguyễn Huỳnh Anh Khoa](https://github.com/anhkhoakz).
 <!-- nnw-theme-identity:end -->
 
 This repository is a GitHub template. You make one repository from it per theme,

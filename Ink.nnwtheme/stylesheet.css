@@ -1,0 +1,564 @@
+/*
+ * Ink Reader 2.0 — a senior-first, e-reader-inspired NetNewsWire theme.
+ * Pure black/white canvas; serif reading face; original article media is preserved.
+ * Progressive enhancement for current WebKit, with conservative fallbacks.
+ */
+
+:root {
+  color-scheme: light;
+
+  --paper: #ffffff;
+  --ink: #000000;
+
+  /* Secondary tones are derived only from black and white. */
+  --secondary: #404040;
+  --quiet: #595959;
+  --rule: #8c8c8c;
+  --surface: #f2f2f2;
+
+  --article-font-size: 20px;
+  --reading-measure: 40em;
+
+  /* ui-serif maps to the platform's system serif (New York on Apple platforms). */
+  --reading-font:
+    ui-serif,
+    "New York",
+    "Iowan Old Style",
+    Charter,
+    Palatino,
+    "Book Antiqua",
+    Georgia,
+    serif;
+
+  --code-font:
+    ui-monospace,
+    "SFMono-Regular",
+    Menlo,
+    Consolas,
+    monospace;
+
+  accent-color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #000000;
+    --ink: #ffffff;
+    --secondary: #d0d0d0;
+    --quiet: #b8b8b8;
+    --rule: #737373;
+    --surface: #111111;
+  }
+}
+
+/* Refine neutral grays without introducing a third hue. */
+@supports (color: color-mix(in srgb, black, white)) {
+  :root {
+    --secondary: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --quiet: color-mix(in srgb, var(--ink) 66%, var(--paper));
+    --rule: color-mix(in srgb, var(--ink) 45%, var(--paper));
+    --surface: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--reading-font);
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  line-height: 1.72;
+  overflow-wrap: break-word;
+  word-break: normal;
+  accent-color: var(--ink);
+}
+
+body {
+  --article-font-size: 20px;
+  margin: 0;
+  padding: 1.35rem clamp(1.15rem, 5vw, 2rem) 4rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--reading-font);
+  font-size: var(--article-font-size);
+  font-weight: 400;
+  line-height: 1.72;
+  text-align: start;
+  text-rendering: optimizeLegibility;
+}
+
+.article {
+  width: 100%;
+  max-width: var(--reading-measure);
+  margin-inline: auto;
+}
+
+/*
+ * NetNewsWire iOS: [[font-size]] is replaced with the reader's Dynamic Type size.
+ * Add a small optical comfort increment; do not disable Dynamic Type scaling.
+ */
+@supports (-webkit-touch-callout: none) {
+  html,
+  body {
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+  }
+
+  body {
+    --article-font-size: calc([[font-size]]px + 2px);
+  }
+}
+
+/*
+ * NetNewsWire macOS: the selected class is placed on .articleBody.
+ * The body size and em-based measure change together, preserving line length.
+ */
+@supports not (-webkit-touch-callout: none) {
+  body:has(.smallText) {
+    --article-font-size: 18px;
+  }
+
+  body:has(.mediumText) {
+    --article-font-size: 20px;
+  }
+
+  body:has(.largeText) {
+    --article-font-size: 22px;
+  }
+
+  body:has(.xlargeText),
+  body:has(.xLargeText) {
+    --article-font-size: 24px;
+  }
+
+  body:has(.xxlargeText),
+  body:has(.xxLargeText) {
+    --article-font-size: 26px;
+  }
+}
+
+.articleBody {
+  font-size: var(--article-font-size);
+  line-height: 1.72;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.article-header {
+  margin-block: 0 2.2em;
+  padding-block: 0 1.5em;
+  border-block-end: 1px solid var(--rule);
+}
+
+.feed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  color: var(--secondary);
+  font-family: var(--reading-font);
+  font-size: max(16px, 0.9em);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.feed-icon {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--ink);
+  font-family: var(--reading-font);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 25ch;
+  margin: 1.05em 0 0.55em;
+  font-size: clamp(2rem, 2.25em, 3rem);
+  line-height: 1.14;
+}
+
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2 {
+  margin-block: 2em 0.7em;
+  font-size: 1.55em;
+  line-height: 1.25;
+}
+
+h3 {
+  margin-block: 1.7em 0.6em;
+  font-size: 1.3em;
+  line-height: 1.3;
+}
+
+h4,
+h5,
+h6 {
+  margin-block: 1.5em 0.5em;
+  font-size: 1.12em;
+  line-height: 1.35;
+}
+
+.byline,
+.dateline {
+  display: block;
+  color: var(--secondary);
+  font-family: var(--reading-font);
+  font-size: max(16px, 0.9em);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.dateline {
+  margin-block-start: 0.25em;
+}
+
+.byline a,
+.dateline a {
+  color: inherit;
+}
+
+/* Links remain monochrome, but the underline is always visible. */
+a {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.16em;
+  text-decoration-skip-ink: auto;
+}
+
+a:visited {
+  color: var(--ink);
+}
+
+a:active {
+  text-decoration-thickness: 0.12em;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+  text-decoration-thickness: 0.12em;
+}
+
+p,
+ul,
+ol,
+blockquote,
+pre,
+table,
+figure,
+hr {
+  margin-block: 1.15em;
+}
+
+p {
+  orphans: 2;
+  widows: 2;
+}
+
+ul,
+ol {
+  padding-inline-start: 1.5em;
+}
+
+li {
+  padding-inline-start: 0.15em;
+}
+
+li + li {
+  margin-block-start: 0.45em;
+}
+
+li::marker {
+  color: var(--ink);
+}
+
+blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.1em;
+  border-inline-start: 3px solid var(--ink);
+  color: var(--secondary);
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+}
+
+small,
+figcaption,
+.nnw-enclosure-caption,
+.nnw-primary-image-caption {
+  color: var(--secondary);
+  font-size: max(16px, 0.9em);
+  line-height: 1.55;
+}
+
+figure {
+  margin-inline: 0;
+}
+
+figcaption,
+.nnw-enclosure-caption,
+.nnw-primary-image-caption {
+  display: block;
+  margin-block-start: 0.55em;
+}
+
+/* Preserve the publisher's colors: no grayscale filter on article media. */
+img,
+video,
+svg,
+object,
+canvas {
+  max-inline-size: 100%;
+}
+
+img,
+video {
+  block-size: auto;
+}
+
+iframe {
+  max-inline-size: 100%;
+}
+
+.nnw-primary-media,
+.nnw-enclosures,
+.article-media {
+  margin-block: 1.5em;
+}
+
+.nnw-enclosure {
+  margin-block: 1em;
+}
+
+.nnw-enclosure-audio audio,
+audio {
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+/* NetNewsWire wraps wide tables and math in this overflow container. */
+.nnw-overflow {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1em;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.6em 0.7em;
+  border: 1px solid var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+code,
+pre {
+  color: var(--ink);
+  font-family: var(--code-font);
+  font-size: max(16px, 0.9em);
+  font-variant-ligatures: none;
+}
+
+code {
+  padding: 0.08em 0.28em;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-inline-size: 100%;
+  padding: 1em;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  line-height: 1.55;
+  white-space: pre;
+  -webkit-overflow-scrolling: touch;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow-wrap: normal;
+}
+
+.article-footer {
+  margin-block-start: 3em;
+  padding-block-start: 1.2em;
+  border-block-start: 1px solid var(--rule);
+  color: var(--secondary);
+  font-size: max(16px, 0.9em);
+  line-height: 1.5;
+}
+
+.article-footer a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* NetNewsWire footnotes: high-contrast, readable popovers and clear markers. */
+sup:has(a.footnote[href^="#fn"]) {
+  font-size: max(16px, 0.8em);
+  line-height: 1;
+}
+
+a.footnote {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.12em;
+}
+
+.newsfoot-footnote-popover {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.85em 1em;
+  box-shadow: none;
+  font-family: var(--reading-font);
+  font-size: max(18px, calc(var(--article-font-size) - 1px));
+  line-height: 1.6;
+}
+
+.newsfoot-footnote-popover-inner {
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+}
+
+.newsfoot-footnote-popover-arrow {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: none;
+}
+
+/* Current WebKit: cleaner paragraph rag without justifying text. */
+@supports (text-wrap: pretty) {
+  .articleBody p,
+  .articleBody li,
+  .articleBody blockquote,
+  .articleBody figcaption,
+  .articleBody td,
+  .articleBody th {
+    text-wrap: pretty;
+  }
+}
+
+/* Safari 27.3+: keep a publication date together when it can fit. */
+@supports (wrap-inside: avoid) {
+  .dateline {
+    wrap-inside: avoid;
+  }
+}
+
+/* Safari 27.3+: remove only formatting whitespace before inline footnote markers. */
+@supports (white-space-trim: discard-before) {
+  sup:has(a.footnote[href^="#fn"]) {
+    white-space-trim: discard-before;
+  }
+}
+
+/* NetNewsWire 7.2+ / modern WebKit: improved mixed CJK and Latin spacing. */
+@supports (text-autospace: normal) {
+  .articleBody {
+    text-autospace: normal;
+  }
+}
+
+/* Increase Contrast accessibility setting. */
+@media (prefers-contrast: more) {
+  :root {
+    --secondary: var(--ink);
+    --quiet: var(--ink);
+    --rule: var(--ink);
+  }
+
+  .article-header,
+  .article-footer,
+  hr,
+  th,
+  td {
+    border-width: 2px;
+  }
+
+  a {
+    text-decoration-thickness: 0.11em;
+  }
+}
+
+/* Respect system high-contrast palettes when the platform provides them. */
+@media (forced-colors: active) {
+  html,
+  body {
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  a {
+    color: LinkText;
+  }
+
+  .article-header,
+  .article-footer,
+  hr,
+  th,
+  td {
+    border-color: CanvasText;
+  }
+}
+
+/* No decorative motion is introduced; respect reduced-motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
